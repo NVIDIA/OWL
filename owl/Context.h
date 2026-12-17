@@ -104,6 +104,10 @@ namespace owl {
       instances) */
     void setMaxInstancingDepth(int32_t maxInstanceDepth);
 
+    /*! sets the size (in bytes) of the stack that OptiX runs the
+        programs on (the continuation stack); see `owlSetStackSize` */
+    void setStackSize(uint32_t stackSize);
+
     /* Set number of attributes for passing data from custom Intersection programs
        to ClosestHit programs.  Default 2.  Has no effect once programs are built.*/
     void setNumAttributeValues(size_t numAttributeValues);
@@ -313,6 +317,10 @@ namespace owl {
     /*! maximum depth instancing tree as specified by
       `setMaxInstancingDepth` */
     int maxInstancingDepth = 1;
+
+    /*! size (in bytes) of the stack that OptiX runs the programs
+        on, as specified by `setStackSize` */
+    uint32_t stackSize = 2*1024;
 
     /*! Whether or not to let the geometry change the SBT record. 
        If false, only the first hit given hit record will be used. 

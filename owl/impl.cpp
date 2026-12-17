@@ -160,6 +160,17 @@ owlSetMaxInstancingDepth(OWLContext _context,
   checkGet(_context)->setMaxInstancingDepth(maxInstanceDepth);
 }
 
+/*! sets the size (in bytes) of the stack that OptiX runs the
+  programs on (the continuation stack); default is 2KB. Can be
+  called before or after the pipeline is built. */
+OWL_API void
+owlSetStackSize(OWLContext _context,
+                uint32_t stackSize)
+{
+  LOG_API_CALL();
+  checkGet(_context)->setStackSize(stackSize);
+}
+
 
 OWL_API void
 owlEnableMotionBlur(OWLContext _context)

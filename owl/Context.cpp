@@ -627,6 +627,17 @@ namespace owl {
     } 
   }
 
+  void Context::setStackSize(uint32_t stackSize)
+  {
+    this->stackSize = stackSize;
+
+    // unlike the pipeline options, the stack size can still be
+    // changed once the pipeline is built
+    for (auto device : getDevices())
+      if (device->pipeline)
+        device->setPipelineStackSize();
+  }
+
   void Context::enableMotionBlur()
   {
     motionBlurEnabled = true;
