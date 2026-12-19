@@ -376,6 +376,13 @@ namespace owl {
          "attempting to set max instancing depth to "
          "value that exceeds OptiX's MAX_TRAVERSABLE_GRAPH_DEPTH limit");
     
+    setPipelineStackSize();
+  }
+
+  void DeviceContext::setPipelineStackSize()
+  {
+    SetActiveGPU forLifeTime(this);
+
     OPTIX_CHECK(optixPipelineSetStackSize
                 (pipeline,
                  /* [in] The pipeline to configure the stack size for */
@@ -385,7 +392,7 @@ namespace owl {
                  2*1024,
                  /* [in] The direct stack size requirement for
                     direct callables invoked from RG, MS, or CH.  */
-                 2*1024,
+                 parent->stackSize,
                  /* [in] The continuation stack requirement. */
                  int(parent->maxInstancingDepth+1)
                  /* [in] The maximum depth of a traversable graph
