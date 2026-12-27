@@ -1071,13 +1071,19 @@ owlGeomSetPrimCount(OWLGeom geom,
                     size_t  primCount);
 
 /*! Sets the buffer to use for the AABBs for user geometry. This is optional, 
- but allows for deferring mallocs / frees during realtime tree construction. */
+ but allows for deferring mallocs / frees during realtime tree construction.
+ If the geometry's type has a bounds program, that program will get run
+ to fill the buffer during accel build/refit; if not, it must already
+ contain valid AABBs, and will be used as is. */
 OWL_API void
 owlGeomSetBoundsBuffer(OWLGeom _geom,
                        OWLBuffer aabbArray);
 
-/*! Sets the buffer to use for the AABBs for user geometry. This is optional, 
- but allows for deferring mallocs / frees during realtime tree construction. */
+/*! Sets the buffers to use for the AABBs for user geometry. This is optional,
+ but allows for deferring mallocs / frees during realtime tree construction.
+ If the geometry's type has a motion bounds program, that program will get run
+ to fill the buffers during accel build/refit; if not, they must already
+ contain valid AABBs, and will be used as they are. */
 OWL_API void
 owlGeomSetMotionBoundsBuffers(OWLGeom _geom,
                             OWLBuffer aabbArrayKey0,

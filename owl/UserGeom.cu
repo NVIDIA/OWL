@@ -209,6 +209,14 @@ namespace owl {
     else if (dd.internalBufferForBoundsProgram.size() < primCount*sizeof(box3f))
       OWL_RAISE("external bounds buffer size does not match primCount");
 
+    // the user-supplied buffer can be used in two ways: either merely as
+    // storage that the bounds program is to fill in, or - if no such
+    // program was set - as the actual, already populated, bounds. In
+    // the latter case there's nothing to run.
+    if (dd.useExternalBoundsBuffer
+        && !geomType->as<UserGeomType>()->boundsProg.module)
+      return;
+
     DeviceMemory &tempMem = dd.tempMem;
     tempMem.alloc(geomType->varStructSize);
 
@@ -283,6 +291,14 @@ namespace owl {
       if (dd.internalBufferForBoundsProgramKey2.size() < primCount*sizeof(box3f))
         OWL_RAISE("external bounds buffer for key 1 size does not match primCount");
     } 
+
+    // the user-supplied buffers can be used in two ways: either merely as
+    // storage that the bounds program is to fill in, or - if no such
+    // program was set - as the actual, already populated, bounds. In
+    // the latter case there's nothing to run.
+    if (dd.useExternalBoundsBuffer
+        && !geomType->as<UserGeomType>()->motionBoundsProg.module)
+      return;
 
     DeviceMemory &tempMem = dd.tempMem;
     tempMem.alloc(geomType->varStructSize);
