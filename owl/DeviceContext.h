@@ -87,6 +87,7 @@ namespace owl {
 
     void destroyPipeline();
     void buildPipeline();
+    void setPipelineStackSize();
 
     void buildCurvesModules();
     void buildSphereModule();

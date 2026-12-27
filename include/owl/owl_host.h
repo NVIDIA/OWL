@@ -449,6 +449,18 @@ OWL_API void
 owlSetMaxInstancingDepth(OWLContext context,
                          int32_t maxInstanceDepth);
 
+/*! sets the size (in bytes) of the stack that OptiX runs the
+  programs on (the continuation stack): ray generation, closest hit,
+  any hit, intersection and miss programs, and every function they
+  call that the compiler does not inline. The default is 2KB, which
+  is enough for most programs; programs that need more overflow the
+  stack, which by default OptiX does not check, and then read and
+  write garbage. Can be called before or after the pipeline is
+  built. */
+OWL_API void
+owlSetStackSize(OWLContext context,
+                uint32_t stackSize);
+
 /* return the cuda stream associated with the given device. */
 OWL_API cudaStream_t
 owlContextGetStream(OWLContext context, int deviceID);
